@@ -3,7 +3,7 @@
 
 project_name       = "admin-proyectos-devops"
 environment_name   = "production"
-github_repo        = "tu-usuario-github/admin-proyectos-devops"
+github_repo        = "GerardoMV28/ejercicioadminproyecto"
 github_branch      = "main"
 db_url             = "jdbc:mysql://mysql.railway.internal:3306/railway?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
 db_user            = "root"
