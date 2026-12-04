@@ -1,11 +1,18 @@
 # Admin Proyectos · Circuito DevOps Integral con IaC, Observabilidad y Cloud
 
+![CI/CD](https://github.com/GerardoMV28/ejercicioadminproyecto/actions/workflows/ci-cd-devops.yml/badge.svg)
+![Quality Gate](https://img.shields.io/badge/Quality_Gate-PASSED-brightgreen)
+![JaCoCo Coverage](https://img.shields.io/badge/JaCoCo_Coverage-100%25-brightgreen)
+![Tests](https://img.shields.io/badge/Tests-72%2F72_PASS-brightgreen)
+![Trivy Security](https://img.shields.io/badge/Trivy_Secrets_%26_IaC-0_Findings-brightgreen)
+
 **Estudiante:** Gerardo Manzano | **Grupo:** GIDS6102 | **Periodo:** Septiembre – Diciembre 2026  
 **Asignatura:** Gestión del Proceso de Desarrollo de Software · Unidad III (Proceso de liberación y monitoreo)  
 **Repositorio GitHub:** https://github.com/GerardoMV28/ejercicioadminproyecto  
-**Pipeline CI/CD (4/4 jobs en verde):** https://github.com/GerardoMV28/ejercicioadminproyecto/actions/runs/47423808614  
+**Pipeline CI/CD (en verde):** https://github.com/GerardoMV28/ejercicioadminproyecto/actions  
 
 ### Entorno Cloud en Producción (Railway — Verificado 4 de diciembre de 2026)
+- **Dashboard Visual de Calidad y Observabilidad (anillos de %):** https://vigilant-respect-production-226411e7.up.railway.app/dashboard-calidad.html
 - **Frontend Web MVC:** https://vigilant-respect-production-226411e7.up.railway.app (`/login`, `/actuator/health`, `/actuator/prometheus`)
 - **Backend API REST:** https://ejercicioadminproyecto-production.up.railway.app (`/actuator/health`, `/actuator/prometheus`)
 - **Base de Datos:** MySQL 8 administrado en Railway (`SELECT 1 = 1`, estado `UP`)

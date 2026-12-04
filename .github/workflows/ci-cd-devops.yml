@@ -130,3 +130,26 @@ jobs:
 
       - name: Construir imagen Docker Frontend
         run: docker build -t admin-proyectos-frontend:${{ github.sha }} ./Ejercicio5Cliente
+
+  quality-gate-summary:
+    name: Quality Gate y Reporte de Cobertura (JaCoCo + SAST)
+    runs-on: ubuntu-latest
+    needs: [build-test-coverage, security-sast-sca, iac-validation]
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Descargar reportes de Surefire y JaCoCo
+        uses: actions/download-artifact@v4
+        with:
+          name: surefire-jacoco-reports
+          path: artifacts/surefire-jacoco-reports
+
+      - name: Descargar reportes SAST/SCA (Trivy + Semgrep)
+        uses: actions/download-artifact@v4
+        with:
+          name: security-sast-sca-reports
+          path: artifacts/security-sast-sca-reports
+
+      - name: Generar tablero Quality Gate en GitHub Actions Summary
+        run: python3 scripts/generate_quality_summary.py

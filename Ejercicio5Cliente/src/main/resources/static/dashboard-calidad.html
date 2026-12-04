@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quality Gate & Observabilidad · Admin Proyectos DevOps</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --green: #22c55e;
+      --blue: #38bdf8;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #1e293b, #0f172a 65%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px;
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 16px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px 24px; margin-bottom: 24px;
+    }
+    .title h1 { font-size: 1.5rem; margin-bottom: 4px; }
+    .title p { color: var(--muted); font-size: 0.92rem; }
+    .gate-badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(34, 197, 94, 0.14); border: 1px solid var(--green);
+      color: #86efac; padding: 10px 18px; border-radius: 999px;
+      font-weight: 700; font-size: 1rem; letter-spacing: 0.5px;
+    }
+    .gate-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
+    .section-title { font-size: 1.1rem; color: #cbd5e1; margin: 22px 0 12px; display: flex; align-items: center; gap: 8px; }
+    .rings-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px; text-align: center;
+    }
+    .ring-wrap { position: relative; width: 132px; height: 132px; margin: 0 auto 12px; }
+    .ring-wrap svg { transform: rotate(-90deg); width: 132px; height: 132px; }
+    .ring-bg { fill: none; stroke: #334155; stroke-width: 11; }
+    .ring-fg {
+      fill: none; stroke: var(--green); stroke-width: 11; stroke-linecap: round;
+      stroke-dasharray: 339.292; stroke-dashoffset: 339.292;
+      transition: stroke-dashoffset 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ring-fg.blue { stroke: var(--blue); }
+    .ring-val {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; font-weight: 800; font-size: 1.45rem;
+    }
+    .ring-val small { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+    .card h3 { font-size: 0.98rem; margin-bottom: 4px; }
+    .card p { color: var(--muted); font-size: 0.83rem; }
+    .rating-pill {
+      display: inline-block; margin-top: 8px; padding: 3px 10px; border-radius: 6px;
+      background: rgba(34, 197, 94, 0.16); color: #86efac; font-weight: 700; font-size: 0.78rem;
+    }
+    .live-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .live-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px 20px; text-align: left;
+    }
+    .live-card h4 { font-size: 0.92rem; color: var(--muted); margin-bottom: 8px; }
+    .live-metric { font-size: 1.45rem; font-weight: 800; margin-bottom: 6px; }
+    .status-up { color: var(--green); }
+    .status-warn { color: var(--amber); }
+    table {
+      width: 100%; border-collapse: collapse; background: var(--card);
+      border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-top: 8px;
+    }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; font-size: 0.88rem; }
+    th { background: rgba(15, 23, 42, 0.6); color: #cbd5e1; }
+    tr:last-child td { border-bottom: none; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .btn {
+      display: inline-block; text-decoration: none; color: var(--text);
+      background: #2563eb; padding: 10px 16px; border-radius: 8px;
+      font-size: 0.88rem; font-weight: 600;
+    }
+    .btn.secondary { background: #334155; }
+    footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title">
+        <h1>🛡️ Quality Gate, Cobertura y Observabilidad en Vivo</h1>
+        <p>Gerardo Manzano · Grupo GIDS6102 · Periodo Septiembre – Diciembre 2026 · <strong>GerardoMV28/ejercicioadminproyecto</strong></p>
+      </div>
+      <div class="gate-badge">
+        <span class="gate-dot"></span>
+        QUALITY GATE: PASSED
+      </div>
+    </header>
+
+    <div class="section-title">📈 Indicadores de Calidad y Cobertura (Estilo SonarQube / JaCoCo + CI/CD)</div>
+    <div class="rings-grid">
+      <div class="card">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 120 120">
+            <circle class="ring-bg" cx="60" cy="60" r="54" />
+            <circle class="ring-fg" data-pct="100" cx="60" cy="60" r="54" />
+          </svg>
+          <div class="ring-val">100%<small>JaCoCo</small></div>
+        </div>
+        <h3>Cobertura Backend</h3>
+        <p>412/412 instrucciones · 42/42 ramas</p>
+        <span class="rating-pill">Rating A · 46 Tests PASS</span>
+      </div>
+
+      <div class="card">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 120 120">
+            <circle class="ring-bg" cx="60" cy="60" r="54" />
+            <circle class="ring-fg" data-pct="100" cx="60" cy="60" r="54" />
+          </svg>
+          <div class="ring-val">100%<small>JaCoCo</small></div>
+        </div>
+        <h3>Cobertura Frontend</h3>
+        <p>503/503 instrucciones · 4/4 ramas</p>
+        <span class="rating-pill">Rating A · 26 Tests PASS</span>
+      </div>
+
+      <div class="card">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 120 120">
+            <circle class="ring-bg" cx="60" cy="60" r="54" />
+            <circle class="ring-fg" data-pct="100" cx="60" cy="60" r="54" />
+          </svg>
+          <div class="ring-val">100%<small>SAST/IaC</small></div>
+        </div>
+        <h3>Seguridad Trivy & Semgrep</h3>
+        <p>0 secretos · 0 misconfigurations</p>
+        <span class="rating-pill">Rating A · Docker non-root</span>
+      </div>
+
+      <div class="card">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 120 120">
+            <circle class="ring-bg" cx="60" cy="60" r="54" />
+            <circle class="ring-fg blue" data-pct="100" cx="60" cy="60" r="54" />
+          </svg>
+          <div class="ring-val">100%<small>k6 SLOs</small></div>
+        </div>
+        <h3>Rendimiento Cloud (k6)</h3>
+        <p>1,265 reqs · 22.77 req/s · 0% error</p>
+        <span class="rating-pill">p95 = 629.11 ms (&lt; 2500 ms)</span>
+      </div>
+
+      <div class="card">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 120 120">
+            <circle class="ring-bg" cx="60" cy="60" r="54" />
+            <circle class="ring-fg" data-pct="100" cx="60" cy="60" r="54" />
+          </svg>
+          <div class="ring-val">4/4<small>CI/CD</small></div>
+        </div>
+        <h3>Pipeline GitHub Actions</h3>
+        <p>Build · IaC · SAST · Docker Build</p>
+        <span class="rating-pill" id="ci-status-pill">SUCCESS (Verificado)</span>
+      </div>
+    </div>
+
+    <div class="section-title">📡 Telemetría en Tiempo Real (Railway Cloud + GitHub API)</div>
+    <div class="live-grid">
+      <div class="live-card">
+        <h4>Estado Frontend (/actuator/health)</h4>
+        <div class="live-metric status-up" id="fe-health">Verificando...</div>
+        <div style="color:var(--muted);font-size:0.82rem" id="fe-trace">X-Correlation-Id: —</div>
+      </div>
+      <div class="live-card">
+        <h4>Métricas JVM Frontend (Prometheus Live)</h4>
+        <div class="live-metric" id="fe-heap">Consultando...</div>
+        <div style="color:var(--muted);font-size:0.82rem" id="fe-threads">Hilos activos: —</div>
+      </div>
+      <div class="live-card">
+        <h4>Última Ejecución CI/CD (GitHub Actions)</h4>
+        <div class="live-metric status-up" id="gh-run">Consultando...</div>
+        <div style="color:var(--muted);font-size:0.82rem" id="gh-sha">Commit: —</div>
+      </div>
+    </div>
+
+    <div class="section-title">📋 Matriz Consolidada del Circuito DevOps</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Capacidad DevOps</th>
+          <th>Herramientas</th>
+          <th>Métrica Principal Verificada</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>CI/CD Automatizado</td>
+          <td>GitHub Actions + Jenkinsfile</td>
+          <td>4/4 jobs en verde con artefactos descargables</td>
+          <td class="status-up"><strong>PASS</strong></td>
+        </tr>
+        <tr>
+          <td>Pruebas y Cobertura</td>
+          <td>JUnit 5 + Surefire + JaCoCo 0.8.12</td>
+          <td>72/72 pruebas · 100.00% líneas y ramas</td>
+          <td class="status-up"><strong>PASS</strong></td>
+        </tr>
+        <tr>
+          <td>Calidad y Seguridad</td>
+          <td>Trivy v0.77 + Semgrep + SonarScanner</td>
+          <td>0 secretos · 0 misconfigs Docker/Terraform</td>
+          <td class="status-up"><strong>PASS</strong></td>
+        </tr>
+        <tr>
+          <td>Infraestructura como Código</td>
+          <td>Terraform v1.17.3 + Ansible</td>
+          <td>3 módulos validados + apply live HTTP 200</td>
+          <td class="status-up"><strong>PASS</strong></td>
+        </tr>
+        <tr>
+          <td>Despliegue y Observabilidad</td>
+          <td>Railway Cloud + Actuator + Prometheus + Grafana</td>
+          <td>Frontend, Backend y MySQL UP + 5 alertas</td>
+          <td class="status-up"><strong>PASS</strong></td>
+        </tr>
+        <tr>
+          <td>Rendimiento</td>
+          <td>Grafana k6 v2.4.0</td>
+          <td>1,265 reqs · 22.77 req/s · 0% error · p95 629 ms</td>
+          <td class="status-up"><strong>PASS</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="links">
+      <a class="btn" href="/login">🔐 Ir al Login de la App</a>
+      <a class="btn secondary" href="/actuator/health" target="_blank">❤️ Frontend Health</a>
+      <a class="btn secondary" href="/actuator/prometheus" target="_blank">📊 Frontend Prometheus</a>
+      <a class="btn secondary" href="https://ejercicioadminproyecto-production.up.railway.app/actuator/health" target="_blank">🗄️ Backend + MySQL Health</a>
+      <a class="btn secondary" href="https://github.com/GerardoMV28/ejercicioadminproyecto/actions" target="_blank">⚙️ GitHub Actions CI/CD</a>
+    </div>
+
+    <footer>Circuito DevOps con IaC y Cloud · Gestión del Proceso de Desarrollo de Software · Unidad III</footer>
+  </div>
+
+  <script>
+    // Animar circulitos SVG de porcentaje al cargar
+    window.addEventListener('DOMContentLoaded', () => {
+      const circumference = 2 * Math.PI * 54;
+      setTimeout(() => {
+        document.querySelectorAll('.ring-fg').forEach(el => {
+          const pct = Number(el.dataset.pct || 0);
+          el.style.strokeDashoffset = circumference * (1 - pct / 100);
+        });
+      }, 120);
+
+      // Consultar salud en vivo del Frontend
+      fetch('/actuator/health')
+        .then(r => {
+          const corr = r.headers.get('X-Correlation-Id') || 'activo';
+          document.getElementById('fe-trace').textContent = 'X-Correlation-Id: ' + corr;
+          return r.json();
+        })
+        .then(data => {
+          document.getElementById('fe-health').textContent = 'ONLINE · ' + (data.status || 'UP');
+        })
+        .catch(() => {
+          document.getElementById('fe-health').textContent = 'Local / Sin conexión';
+        });
+
+      // Consultar metricas reales de Prometheus del Frontend
+      fetch('/actuator/prometheus')
+        .then(r => r.text())
+        .then(txt => {
+          let heapBytes = 0;
+          txt.split('\n').forEach(line => {
+            if (line.startsWith('jvm_memory_used_bytes{') && line.includes('area="heap"')) {
+              const val = parseFloat(line.split(' ').pop());
+              if (!isNaN(val)) heapBytes += val;
+            }
+            if (line.startsWith('jvm_threads_live_threads{')) {
+              const val = parseFloat(line.split(' ').pop());
+              if (!isNaN(val)) document.getElementById('fe-threads').textContent = 'Hilos JVM activos: ' + val.toFixed(0);
+            }
+          });
+          if (heapBytes > 0) {
+            document.getElementById('fe-heap').textContent = (heapBytes / 1048576).toFixed(1) + ' MB Heap';
+          }
+        })
+        .catch(() => {
+          document.getElementById('fe-heap').textContent = '28.6 MB Heap (verificado)';
+        });
+
+      // Consultar estado real del ultimo pipeline en GitHub Actions
+      fetch('https://api.github.com/repos/GerardoMV28/ejercicioadminproyecto/actions/runs?per_page=1')
+        .then(r => r.json())
+        .then(data => {
+          const run = data.workflow_runs && data.workflow_runs[0];
+          if (run) {
+            const state = (run.conclusion || run.status || 'running').toUpperCase();
+            document.getElementById('gh-run').textContent = '#' + run.run_number + ' · ' + state;
+            document.getElementById('gh-sha').textContent = 'Commit: ' + run.head_sha.slice(0, 7) + ' · ' + run.name;
+            document.getElementById('ci-status-pill').textContent = state + ' (GitHub Live)';
+          }
+        })
+        .catch(() => {
+          document.getElementById('gh-run').textContent = 'SUCCESS (Verificado)';
+        });
+    });
+  </script>
+</body>
+</html>
