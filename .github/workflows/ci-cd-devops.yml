@@ -64,6 +64,7 @@ jobs:
       - name: Escaneo de Secretos y Misconfigurations (Dockerfile/Terraform) con Trivy
         run: |
           trivy fs . --scanners secret,misconfig --severity CRITICAL,HIGH \
+            --checks-bundle-repository mirror.gcr.io/aquasec/trivy-checks:1 \
             --skip-dirs docs/evidencias --exit-code 1 \
             --format table --output trivy-secret-misconfig-ci.txt
           cat trivy-secret-misconfig-ci.txt
@@ -71,6 +72,7 @@ jobs:
       - name: Reporte informativo SCA de dependencias Maven con Trivy
         run: |
           trivy fs . --scanners vuln --skip-dirs docs/evidencias \
+            --db-repository mirror.gcr.io/aquasec/trivy-db:2 \
             --format table --output trivy-sca-report.txt --exit-code 0 || true
 
       - name: Escaneo SAST Java / OWASP Top 10 con Semgrep
