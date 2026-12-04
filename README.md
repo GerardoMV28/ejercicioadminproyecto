@@ -1,8 +1,15 @@
 # Admin Proyectos · Circuito DevOps Integral con IaC, Observabilidad y Cloud
 
-**Estudiante:** Gerardo Manzano  
+**Estudiante:** Gerardo Manzano | **Grupo:** GIDS6102 | **Periodo:** Septiembre – Diciembre 2026  
 **Asignatura:** Gestión del Proceso de Desarrollo de Software · Unidad III (Proceso de liberación y monitoreo)  
 **Repositorio GitHub:** https://github.com/GerardoMV28/ejercicioadminproyecto  
+**Pipeline CI/CD (4/4 jobs en verde):** https://github.com/GerardoMV28/ejercicioadminproyecto/actions/runs/47423808614  
+
+### Entorno Cloud en Producción (Railway — Verificado 4 de diciembre de 2026)
+- **Frontend Web MVC:** https://vigilant-respect-production-226411e7.up.railway.app (`/login`, `/actuator/health`, `/actuator/prometheus`)
+- **Backend API REST:** https://ejercicioadminproyecto-production.up.railway.app (`/actuator/health`, `/actuator/prometheus`)
+- **Base de Datos:** MySQL 8 administrado en Railway (`SELECT 1 = 1`, estado `UP`)
+- **Documentación Final:** [`INFORME_TECNICO_FINAL.md`](INFORME_TECNICO_FINAL.md) | [`GUIA_DEFENSA_PRESENCIAL.md`](GUIA_DEFENSA_PRESENCIAL.md)
 
 Sistema web de gestión de proyectos basado en microservicios **Java 21 LTS** (`Ejercicio5MyAPIGestor` Backend API REST + `Ejercicio5Cliente` Frontend MVC con Thymeleaf + **MySQL 8**), implementado bajo un **circuito DevOps completo de extremo a extremo**: control de versiones, integración y entrega continua (**GitHub Actions** y **Jenkins**), pruebas automatizadas con **100% de cobertura en JaCoCo**, análisis de seguridad **SAST / SCA / Misconfig** (**Trivy** y **Semgrep**), **Infraestructura como Código (Terraform + Ansible)**, despliegue en **Railway Cloud**, observabilidad (**Spring Boot Actuator, Micrometer, Prometheus, Alertmanager, Grafana y trazabilidad distribuida `X-Correlation-Id`**) y evaluación controlada de rendimiento con **Grafana k6**.
 

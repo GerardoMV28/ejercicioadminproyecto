@@ -1,0 +1,3 @@
+﻿HTTP 200
+X-Correlation-Id: 195fc080-9895-4ed8-a795-c02ef570e721
+{"id_usuario":1,"nombre":"Usuario Demo DevOps","correo_electronico":"demo@adminproyectos.edu.mx","contrasena":"demo2026","rol":"Administrador","imagen_usuario":"#3B82F6"}

@@ -1,0 +1,58 @@
+﻿{
+    "head_sha":  "ca561d8ba14ed83c38bf3b224458aa3e5d366691",
+    "updated_at":  "2026-12-04T21:00:31Z",
+    "html_url":  "https://github.com/GerardoMV28/ejercicioadminproyecto/actions/runs/47423808614",
+    "conclusion":  "success",
+    "created_at":  "2026-12-04T20:57:34Z",
+    "name":  "Circuito DevOps CI/CD + SAST + IaC",
+    "artifacts":  [
+                      {
+                          "id":  15889287008,
+                          "name":  "surefire-jacoco-reports",
+                          "size_in_bytes":  328677,
+                          "created_at":  "2026-12-04T20:58:07Z"
+                      },
+                      {
+                          "id":  15889087249,
+                          "name":  "security-sast-sca-reports",
+                          "size_in_bytes":  5364,
+                          "created_at":  "2026-12-04T20:58:46Z"
+                      }
+                  ],
+    "run_id":  47423808614,
+    "status":  "completed",
+    "jobs":  [
+                 {
+                     "id":  145358953964,
+                     "name":  "Validación IaC (Terraform fmt/validate + SQL)",
+                     "status":  "completed",
+                     "conclusion":  "success",
+                     "started_at":  "2026-12-04T20:57:37Z",
+                     "completed_at":  "2026-12-04T20:57:51Z"
+                 },
+                 {
+                     "id":  145358954462,
+                     "name":  "Build, Pruebas Unitarias y Cobertura JaCoCo (JDK 21)",
+                     "status":  "completed",
+                     "conclusion":  "success",
+                     "started_at":  "2026-12-04T20:57:37Z",
+                     "completed_at":  "2026-12-04T20:58:10Z"
+                 },
+                 {
+                     "id":  145359280072,
+                     "name":  "Seguridad SAST, Secretos, Misconfig y SCA (Trivy + Semgrep)",
+                     "status":  "completed",
+                     "conclusion":  "success",
+                     "started_at":  "2026-12-04T20:58:12Z",
+                     "completed_at":  "2026-12-04T20:58:48Z"
+                 },
+                 {
+                     "id":  145359637754,
+                     "name":  "Construcción y Verificación de Imágenes Docker (Java 21)",
+                     "status":  "completed",
+                     "conclusion":  "success",
+                     "started_at":  "2026-12-04T20:58:51Z",
+                     "completed_at":  "2026-12-04T21:00:31Z"
+                 }
+             ]
+}

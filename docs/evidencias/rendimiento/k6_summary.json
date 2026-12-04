@@ -1,0 +1,380 @@
+{
+  "root_group": {
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": [
+      {
+        "name": "1. Health Checks (Backend + MySQL y Frontend)",
+        "path": "::1. Health Checks (Backend + MySQL y Frontend)",
+        "id": "b55f744e8a0e7028decc138a95cabb88",
+        "groups": [],
+        "checks": [
+          {
+            "name": "Backend /actuator/health retorna 200",
+            "path": "::1. Health Checks (Backend + MySQL y Frontend)::Backend /actuator/health retorna 200",
+            "id": "218c94878fe167a73112d16ca93e4449",
+            "passes": 253,
+            "fails": 0
+          },
+          {
+            "name": "Backend + MySQL en estado UP",
+            "path": "::1. Health Checks (Backend + MySQL y Frontend)::Backend + MySQL en estado UP",
+            "id": "037e6b211f56b1b802ba94f6133e6785",
+            "passes": 253,
+            "fails": 0
+          },
+          {
+            "path": "::1. Health Checks (Backend + MySQL y Frontend)::Frontend /actuator/health retorna 200",
+            "id": "470e5bdb5f7aff9fac6e70727d4bd016",
+            "passes": 253,
+            "fails": 0,
+            "name": "Frontend /actuator/health retorna 200"
+          },
+          {
+            "id": "6b2d9202a01f4191af6271320cf3cf06",
+            "passes": 253,
+            "fails": 0,
+            "name": "Header X-Correlation-Id presente",
+            "path": "::1. Health Checks (Backend + MySQL y Frontend)::Header X-Correlation-Id presente"
+          }
+        ]
+      },
+      {
+        "name": "2. Navegacion Web Frontend",
+        "path": "::2. Navegacion Web Frontend",
+        "id": "045b7b7d4e705b78332d51b32e2b78b7",
+        "groups": [],
+        "checks": [
+          {
+            "name": "GET /login retorna 200",
+            "path": "::2. Navegacion Web Frontend::GET /login retorna 200",
+            "id": "da80cf473207227b7c894e0565613ee5",
+            "passes": 253,
+            "fails": 0
+          }
+        ]
+      },
+      {
+        "name": "3. Flujo Integrado E2E Login (Frontend -> Backend -> MySQL)",
+        "path": "::3. Flujo Integrado E2E Login (Frontend -> Backend -> MySQL)",
+        "id": "a7becef956b537a552088a7a5f2e4562",
+        "groups": [],
+        "checks": [
+          {
+            "fails": 0,
+            "name": "POST /verificarLogin retorna 200",
+            "path": "::3. Flujo Integrado E2E Login (Frontend -> Backend -> MySQL)::POST /verificarLogin retorna 200",
+            "id": "12c68fe003f98d04aa858c9a44ee59b6",
+            "passes": 253
+          },
+          {
+            "fails": 0,
+            "name": "Respuesta JSON valida",
+            "path": "::3. Flujo Integrado E2E Login (Frontend -> Backend -> MySQL)::Respuesta JSON valida",
+            "id": "6472b2b7d7e30db5a6ba15a6f0c9e3c5",
+            "passes": 253
+          }
+        ]
+      },
+      {
+        "path": "::4. Consulta REST de Proyectos (Backend -> MySQL)",
+        "id": "98dfa0ef66c3131e1f8a50fcef8406f0",
+        "groups": [],
+        "checks": [
+          {
+            "name": "POST /buscarProyectos retorna 200",
+            "path": "::4. Consulta REST de Proyectos (Backend -> MySQL)::POST /buscarProyectos retorna 200",
+            "id": "b67beef9e020d67b5352bb118ffc880e",
+            "passes": 253,
+            "fails": 0
+          },
+          {
+            "path": "::4. Consulta REST de Proyectos (Backend -> MySQL)::Retorna arreglo JSON",
+            "id": "2c9609ac1831001f7da7c003842894e6",
+            "passes": 253,
+            "fails": 0,
+            "name": "Retorna arreglo JSON"
+          }
+        ],
+        "name": "4. Consulta REST de Proyectos (Backend -> MySQL)"
+      }
+    ],
+    "checks": [],
+    "name": ""
+  },
+  "options": {
+    "summaryTrendStats": [
+      "avg",
+      "min",
+      "med",
+      "max",
+      "p(90)",
+      "p(95)"
+    ],
+    "summaryTimeUnit": "",
+    "noColor": false
+  },
+  "state": {
+    "isStdOutTTY": false,
+    "isStdErrTTY": false,
+    "testRunDurationMs": 55553.8125
+  },
+  "metrics": {
+    "data_sent": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 155184,
+        "rate": 2793.3996429137965
+      }
+    },
+    "checks": {
+      "values": {
+        "passes": 2277,
+        "fails": 0,
+        "rate": 1
+      },
+      "thresholds": {
+        "rate>0.95": {
+          "ok": true
+        }
+      },
+      "type": "rate",
+      "contains": "default"
+    },
+    "vus": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 2,
+        "min": 1,
+        "max": 18
+      }
+    },
+    "iteration_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 4925.935979999995,
+        "avg": 2028.0562754940715,
+        "min": 1274.6811,
+        "med": 1689.9143,
+        "max": 6842.3607,
+        "p(90)": 2841.47844
+      }
+    },
+    "http_req_blocked": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 0,
+        "med": 0,
+        "max": 3812.0665,
+        "p(90)": 0,
+        "p(95)": 0,
+        "avg": 15.392312094861666
+      }
+    },
+    "http_req_connecting": {
+      "contains": "time",
+      "values": {
+        "avg": 7.585678102766799,
+        "min": 0,
+        "med": 0,
+        "max": 2415.146,
+        "p(90)": 0,
+        "p(95)": 0
+      },
+      "type": "trend"
+    },
+    "iterations": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 253,
+        "rate": 4.5541428862330555
+      }
+    },
+    "endpoint_health_duration": {
+      "contains": "time",
+      "values": {
+        "p(90)": 491.11490000000003,
+        "p(95)": 645.776825,
+        "avg": 298.4654330039529,
+        "min": 135.3558,
+        "med": 196.95805000000001,
+        "max": 3494.6652
+      },
+      "type": "trend"
+    },
+    "http_reqs": {
+      "values": {
+        "count": 1265,
+        "rate": 22.770714431165278
+      },
+      "type": "counter",
+      "contains": "default"
+    },
+    "endpoint_login_e2e_duration": {
+      "values": {
+        "max": 2472.1955,
+        "p(90)": 426.03718000000015,
+        "p(95)": 536.8312199999997,
+        "avg": 290.67868339920915,
+        "min": 146.6435,
+        "med": 213.2865
+      },
+      "thresholds": {
+        "p(95)<2500": {
+          "ok": true
+        }
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "http_req_waiting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 198.1046,
+        "max": 3082.7386,
+        "p(90)": 415.2448,
+        "p(95)": 604.51086,
+        "avg": 277.5713541501977,
+        "min": 128.0388
+      }
+    },
+    "http_req_duration{expected_response:true}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 289.6894876679844,
+        "min": 135.3558,
+        "med": 206.0779,
+        "max": 3494.6652,
+        "p(90)": 434.2905400000001,
+        "p(95)": 629.1140199999996
+      }
+    },
+    "http_req_sending": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 6.1026,
+        "p(90)": 0.7479600000000001,
+        "p(95)": 0.9993599999999999,
+        "avg": 0.3713079841897233,
+        "min": 0,
+        "med": 0.5078
+      }
+    },
+    "http_req_receiving": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 11.746825533596835,
+        "min": 0,
+        "med": 0,
+        "max": 2399.674,
+        "p(90)": 30.43898,
+        "p(95)": 59.82161999999994
+      }
+    },
+    "http_req_failed": {
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 1265
+      },
+      "thresholds": {
+        "rate<0.05": {
+          "ok": true
+        }
+      },
+      "type": "rate"
+    },
+    "vus_max": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 18,
+        "min": 18,
+        "max": 18
+      }
+    },
+    "group_duration": {
+      "values": {
+        "min": 139.4117,
+        "med": 255.4693,
+        "max": 5642.1529,
+        "p(90)": 614.3367599999997,
+        "p(95)": 910.9515349999996,
+        "avg": 381.66415158102734
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "data_received": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 1526666,
+        "rate": 27480.85021167539
+      }
+    },
+    "http_req_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 289.6894876679844,
+        "min": 135.3558,
+        "med": 206.0779,
+        "max": 3494.6652,
+        "p(90)": 434.2905400000001,
+        "p(95)": 629.1140199999996
+      },
+      "thresholds": {
+        "p(95)<2500": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_tls_handshaking": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 7.76058861660079,
+        "min": 0,
+        "med": 0,
+        "max": 2457.1848,
+        "p(90)": 0,
+        "p(95)": 0
+      }
+    },
+    "endpoint_frontend_home_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 139.412,
+        "med": 211.0453,
+        "max": 1590.5568,
+        "p(90)": 432.7708800000001,
+        "p(95)": 593.7989799999989,
+        "avg": 273.189229249012
+      }
+    },
+    "endpoint_projects_api_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 208.2525,
+        "max": 2517.2685,
+        "p(90)": 401.27832000000006,
+        "p(95)": 567.9596399999998,
+        "avg": 287.64865968379456,
+        "min": 146.4387
+      }
+    }
+  }
+}
