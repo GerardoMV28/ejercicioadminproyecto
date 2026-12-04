@@ -1,0 +1,32 @@
+# Binarios Maven y compilacion
+target/
+**/target/
+*.jar
+*.war
+*.class
+
+# Variables sensibles y secretos (NUNCA versionar)
+.env
+.env.*
+!.env.example
+*.tfvars
+!*.tfvars.example
+*.pem
+*.key
+*.p12
+
+# Estado y cache de Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+
+# IDEs y sistema operativo
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs locales
+*.log
