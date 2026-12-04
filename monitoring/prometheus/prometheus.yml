@@ -1,0 +1,39 @@
+# Generado declarativamente mediante Terraform (infra/terraform/config-as-code)
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    project: "admin-proyectos-devops"
+    environment: "local"
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - "alertmanager:9093"
+
+rule_files:
+  - "/etc/prometheus/alert_rules.yml"
+
+scrape_configs:
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  - job_name: "admin-proyectos-backend"
+    metrics_path: "/actuator/prometheus"
+    scheme: "http"
+    static_configs:
+      - targets: ["localhost:8081"]
+        labels:
+          service: "backend"
+          component: "Ejercicio5MyAPIGestor"
+
+  - job_name: "admin-proyectos-frontend"
+    metrics_path: "/actuator/prometheus"
+    scheme: "http"
+    static_configs:
+      - targets: ["localhost:9080"]
+        labels:
+          service: "frontend"
+          component: "Ejercicio5Cliente"

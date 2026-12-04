@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: "Admin Proyectos DevOps Dashboards"
+    orgId: 1
+    folder: "Admin Proyectos"
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards

@@ -1,0 +1,62 @@
+groups:
+  - name: admin_proyectos_slo_alerts
+    interval: 15s
+    rules:
+      - alert: ServiceUnavailable
+        expr: up{job=~"admin-proyectos-.*"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Servicio {{ $labels.service }} inaccesible"
+          description: "Prometheus no ha podido recolectar /actuator/prometheus de {{ $labels.instance }} durante mas de 30 segundos."
+
+      - alert: HighHttp5xxErrorRate
+        expr: |
+          (
+            sum by (service) (rate(http_server_requests_seconds_count{status=~"5.."}[5m]))
+            /
+            clamp_min(sum by (service) (rate(http_server_requests_seconds_count[5m])), 0.001)
+          ) > 0.05
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Tasa elevada de errores HTTP 5xx en {{ $labels.service }}"
+          description: "La tasa de respuestas 5xx supera el 5% durante los ultimos 5 minutos."
+
+      - alert: HighLatencyP95
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum by (le, service) (rate(http_server_requests_seconds_bucket[5m]))
+          ) > 2.0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Latencia p95 alta en {{ $labels.service }}"
+          description: "El percentil 95 de latencia HTTP supera los 2.0 segundos por mas de 2 minutos."
+
+      - alert: HighJvmHeapUsage
+        expr: |
+          (
+            sum by (service) (jvm_memory_used_bytes{area="heap"})
+            /
+            clamp_min(sum by (service) (jvm_memory_max_bytes{area="heap"}), 1)
+          ) > 0.85
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Uso alto de memoria JVM Heap en {{ $labels.service }}"
+          description: "El consumo de memoria Heap supera el 85% del limite configurado."
+
+      - alert: HighProcessCpuUsage
+        expr: process_cpu_usage > 0.80
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Consumo elevado de CPU en {{ $labels.service }}"
+          description: "El proceso JVM supera el 80% de uso de CPU de forma sostenida."

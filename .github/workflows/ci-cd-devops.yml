@@ -1,0 +1,129 @@
+name: Circuito DevOps CI/CD + SAST + IaC
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+    branches: ["main", "master"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-coverage:
+    name: Build, Pruebas Unitarias y Cobertura JaCoCo (JDK 21)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 21 LTS (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Compilar y ejecutar pruebas Surefire + reporte JaCoCo
+        run: |
+          chmod +x mvnw
+          ./mvnw clean test -pl Ejercicio5MyAPIGestor,Ejercicio5Cliente -B
+
+      - name: Verificar existencia de reportes XML/HTML de cobertura
+        run: |
+          test -f Ejercicio5MyAPIGestor/target/site/jacoco/jacoco.xml
+          test -f Ejercicio5Cliente/target/site/jacoco/jacoco.xml
+
+      - name: Publicar artefactos de Surefire y JaCoCo
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-jacoco-reports
+          path: |
+            Ejercicio5MyAPIGestor/target/surefire-reports/
+            Ejercicio5MyAPIGestor/target/site/jacoco/
+            Ejercicio5Cliente/target/surefire-reports/
+            Ejercicio5Cliente/target/site/jacoco/
+
+  security-sast-sca:
+    name: Seguridad SAST, Secretos, Misconfig y SCA (Trivy + Semgrep)
+    runs-on: ubuntu-latest
+    needs: build-test-coverage
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Escaneo de Secretos y Misconfigurations (Dockerfile/Terraform) con Trivy
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: fs
+          scan-ref: "."
+          scanners: "secret,misconfig"
+          severity: "CRITICAL,HIGH"
+          exit-code: "1"
+
+      - name: Reporte informativo SCA de dependencias Maven con Trivy
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: fs
+          scan-ref: "."
+          scanners: "vuln"
+          format: "table"
+          output: "trivy-sca-report.txt"
+          exit-code: "0"
+
+      - name: Escaneo SAST Java / OWASP Top 10 con Semgrep
+        run: |
+          docker run --rm -v "${{ github.workspace }}:/src" semgrep/semgrep:latest \
+            semgrep scan --config p/java --config p/owasp-top-ten \
+            --exclude "target" --exclude "docs/evidencias" --json \
+            -o /src/semgrep-sast-report.json /src || true
+
+      - name: Publicar reportes de seguridad SAST/SCA
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-sast-sca-reports
+          path: |
+            trivy-sca-report.txt
+            semgrep-sast-report.json
+
+  iac-validation:
+    name: Validación IaC (Terraform fmt/validate + SQL)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.11.4"
+
+      - name: Validar formato HCL
+        run: terraform fmt -check -recursive infra/terraform
+
+      - name: Validar módulos Terraform (railway, observability, config-as-code)
+        run: |
+          for mod in railway observability config-as-code; do
+            echo "=== Validando modulo: $mod ==="
+            (cd "infra/terraform/$mod" && terraform init -backend=false && terraform validate)
+          done
+
+      - name: Verificar script SQL de inicialización
+        run: |
+          test -s database/railway-init.sql
+          grep -q "CREATE TABLE IF NOT EXISTS" database/railway-init.sql
+
+  docker-build-verify:
+    name: Construcción y Verificación de Imágenes Docker (Java 21)
+    runs-on: ubuntu-latest
+    needs: [build-test-coverage, security-sast-sca, iac-validation]
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Construir imagen Docker Backend
+        run: docker build -t admin-proyectos-backend:${{ github.sha }} ./Ejercicio5MyAPIGestor
+
+      - name: Construir imagen Docker Frontend
+        run: docker build -t admin-proyectos-frontend:${{ github.sha }} ./Ejercicio5Cliente
