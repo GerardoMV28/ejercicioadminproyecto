@@ -1,0 +1,8 @@
+all:
+  hosts:
+    localhost:
+      ansible_connection: local
+  vars:
+    backend_url: "{{ lookup('env', 'BACKEND_URL') | default('http://localhost:8081', true) }}"
+    frontend_url: "{{ lookup('env', 'FRONTEND_URL') | default('http://localhost:9080', true) }}"
+    report_output_path: "{{ playbook_dir }}/../../../docs/evidencias/iac/ansible_verification_report.json"

@@ -1,0 +1,11 @@
+# Copiar a terraform.tfvars (ignorado por Git) y asignar valores reales antes de aplicar
+# Exportar RAILWAY_TOKEN en la sesion de terminal, nunca dentro de archivos versionados.
+
+project_name       = "admin-proyectos-devops"
+environment_name   = "production"
+github_repo        = "tu-usuario-github/admin-proyectos-devops"
+github_branch      = "main"
+db_url             = "jdbc:mysql://mysql.railway.internal:3306/railway?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
+db_user            = "root"
+db_password        = "REMPLAZAR_CON_SECRETO_REAL"
+backend_public_url = "https://tu-backend.up.railway.app"

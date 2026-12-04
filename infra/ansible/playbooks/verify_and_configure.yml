@@ -1,0 +1,91 @@
+---
+- name: Verificacion operativa y configuracion post-despliegue (Admin Proyectos DevOps)
+  hosts: localhost
+  gather_facts: true
+  tasks:
+    - name: Verificar salud del Backend y conectividad MySQL (/actuator/health)
+      ansible.builtin.uri:
+        url: "{{ backend_url }}/actuator/health"
+        method: GET
+        return_content: true
+        status_code: 200
+        timeout: 20
+      register: backend_health
+
+    - name: Validar estado UP en Backend y base de datos
+      ansible.builtin.assert:
+        that:
+          - backend_health.json.status == "UP"
+          - backend_health.json.components.db.status == "UP"
+        fail_msg: "El Backend o la base de datos MySQL no reportan estado UP."
+        success_msg: "Backend y MySQL operativos (status=UP)."
+
+    - name: Verificar salud del Frontend (/actuator/health)
+      ansible.builtin.uri:
+        url: "{{ frontend_url }}/actuator/health"
+        method: GET
+        return_content: true
+        status_code: 200
+        timeout: 20
+      register: frontend_health
+
+    - name: Verificar propagacion de encabezado de trazabilidad X-Correlation-Id
+      ansible.builtin.assert:
+        that:
+          - frontend_health.x_correlation_id is defined
+          - backend_health.x_correlation_id is defined
+        fail_msg: "No se detecto encabezado X-Correlation-Id en los microservicios."
+        success_msg: "Trazabilidad distribuida X-Correlation-Id activa en ambos microservicios."
+
+    - name: Verificar exposicion de metricas Prometheus en Backend
+      ansible.builtin.uri:
+        url: "{{ backend_url }}/actuator/prometheus"
+        method: GET
+        return_content: true
+        status_code: 200
+        timeout: 20
+      register: backend_metrics
+
+    - name: Verificar exposicion de metricas Prometheus en Frontend
+      ansible.builtin.uri:
+        url: "{{ frontend_url }}/actuator/prometheus"
+        method: GET
+        return_content: true
+        status_code: 200
+        timeout: 20
+      register: frontend_metrics
+
+    - name: Verificar disponibilidad de vistas principales del Frontend (/login)
+      ansible.builtin.uri:
+        url: "{{ frontend_url }}/login"
+        method: GET
+        status_code: 200
+        timeout: 20
+      register: frontend_login
+
+    - name: Asegurar directorio destino para reporte operativo
+      ansible.builtin.file:
+        path: "{{ report_output_path | dirname }}"
+        state: directory
+        mode: "0755"
+
+    - name: Generar reporte verificable de estado operativo post-despliegue
+      ansible.builtin.copy:
+        dest: "{{ report_output_path }}"
+        mode: "0644"
+        content: |
+          {{
+            {
+              "timestamp_utc": ansible_date_time.iso8601,
+              "backend_url": backend_url,
+              "frontend_url": frontend_url,
+              "backend_status": backend_health.json.status,
+              "database_status": backend_health.json.components.db.status,
+              "frontend_status": frontend_health.json.status,
+              "login_http_status": frontend_login.status,
+              "backend_prometheus_bytes": backend_metrics.content | length,
+              "frontend_prometheus_bytes": frontend_metrics.content | length,
+              "backend_correlation_id": backend_health.x_correlation_id,
+              "frontend_correlation_id": frontend_health.x_correlation_id
+            } | to_nice_json
+          }}
