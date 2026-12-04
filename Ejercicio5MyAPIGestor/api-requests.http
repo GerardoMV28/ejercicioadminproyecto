@@ -1,0 +1,234 @@
+### ====================================================================
+### PRUEBAS DE ENDPOINTS - SISTEMA ADMINISTRADOR DE PROYECTOS (API GESTOR)
+### Host: http://localhost:8081
+### ====================================================================
+
+### --------------------------------------------------------------------
+### 1. ENDPOINTS DE USUARIOS
+### --------------------------------------------------------------------
+
+### P-03 / UT-05: Agregar Usuario (POST /addUsuario)
+POST http://localhost:8081/addUsuario
+Content-Type: application/json
+
+{
+  "nombre": "Gerardo Manzano",
+  "correo_electronico": "gerardo.manzano@cbtis75.edu.mx",
+  "contrasena": "admin2026",
+  "rol": "Administrador",
+  "imagen_usuario": "#0055ff"
+}
+
+### P-04 / UT-01: Buscar Usuario por ID existente (GET /buscarUsuario)
+GET http://localhost:8081/buscarUsuario?id=1
+
+### P-05 / UT-02: Buscar Usuario por ID inexistente (GET /buscarUsuario)
+GET http://localhost:8081/buscarUsuario?id=9999
+
+### UT-03: Login Exitoso con credenciales correctas (POST /getUsuarioLogin)
+POST http://localhost:8081/getUsuarioLogin
+Content-Type: application/json
+
+{
+  "correo_electronico": "gerardo.manzano@cbtis75.edu.mx",
+  "contrasena": "admin2026"
+}
+
+### UT-04: Login Fallido con credenciales incorrectas (POST /getUsuarioLogin)
+POST http://localhost:8081/getUsuarioLogin
+Content-Type: application/json
+
+{
+  "correo_electronico": "desconocido@cbtis75.edu.mx",
+  "contrasena": "erronea"
+}
+
+### UT-06: Actualizar Usuario (POST /updateUsuario)
+POST http://localhost:8081/updateUsuario
+Content-Type: application/json
+
+{
+  "id_usuario": 1,
+  "nombre": "Gerardo Manzano Actualizado",
+  "correo_electronico": "gerardo.manzano@cbtis75.edu.mx",
+  "contrasena": "nuevaPass2026",
+  "rol": "Super Administrador",
+  "imagen_usuario": "#22aa44"
+}
+
+### UT-08: Listar todos los Usuarios (POST /buscarUsuarios)
+POST http://localhost:8081/buscarUsuarios
+Content-Type: application/json
+
+{}
+
+### UT-07: Eliminar Usuario (DELETE /deleteUsuario)
+DELETE http://localhost:8081/deleteUsuario
+Content-Type: application/json
+
+{
+  "id_usuario": 1
+}
+
+
+### --------------------------------------------------------------------
+### 2. ENDPOINTS DE PROYECTOS
+### --------------------------------------------------------------------
+
+### UT-11: Agregar Proyecto (POST /addProyecto)
+POST http://localhost:8081/addProyecto
+Content-Type: application/json
+
+{
+  "nombre": "Sistema de Gestion Escolar",
+  "descripcion": "Plataforma integral para gestion de alumnos y calificaciones",
+  "fecha_inicio": "2026-02-01",
+  "fecha_finalizacion": "2026-07-15",
+  "estado_proyecto": "En progreso",
+  "fondo": "/Images/proyecto_banner.png"
+}
+
+### UT-09: Buscar Proyecto por ID (GET /buscarProyecto)
+GET http://localhost:8081/buscarProyecto?id_proyecto=1
+
+### UT-12: Actualizar Proyecto (POST /updateProyecto)
+POST http://localhost:8081/updateProyecto
+Content-Type: application/json
+
+{
+  "id_proyecto": 1,
+  "nombre": "Sistema de Gestion Escolar v2",
+  "descripcion": "Plataforma ampliada con modulo de reportes",
+  "fecha_inicio": "2026-02-01",
+  "fecha_finalizacion": "2026-08-30",
+  "estado_proyecto": "Aprobado",
+  "fondo": "/Images/proyecto_banner_final.png"
+}
+
+### UT-14: Listar todos los Proyectos (POST /buscarProyectos)
+POST http://localhost:8081/buscarProyectos
+Content-Type: application/json
+
+{}
+
+### UT-13: Eliminar Proyecto (DELETE /deleteProyecto)
+DELETE http://localhost:8081/deleteProyecto
+Content-Type: application/json
+
+{
+  "id_proyecto": 1
+}
+
+
+### --------------------------------------------------------------------
+### 3. ENDPOINTS DE TAREAS
+### --------------------------------------------------------------------
+
+### UT-18: Agregar Tarea (POST /addTareas)
+POST http://localhost:8081/addTareas
+Content-Type: application/json
+
+{
+  "nombre": "Diseño de la Arquitectura",
+  "descripcion": "Definir capas y controladores REST en Spring Boot",
+  "fecha_vencimiento": "2026-03-10",
+  "estado": "En progreso",
+  "lista": "Desarrollo",
+  "id_proyecto": 1
+}
+
+### UT-15: Buscar Tarea por ID (GET /buscarTarea)
+GET http://localhost:8081/buscarTarea?id_tarea=1
+
+### UT-17: Obtener Tareas por ID de Proyecto (POST /getTarea)
+POST http://localhost:8081/getTarea
+Content-Type: application/json
+
+{
+  "id_proyecto": 1
+}
+
+### UT-19: Actualizar Tarea (POST /updateTareas)
+POST http://localhost:8081/updateTareas
+Content-Type: application/json
+
+{
+  "id_tarea": 1,
+  "nombre": "Diseño de la Arquitectura Final",
+  "descripcion": "Definicion completa aprobada por arquitectura",
+  "fecha_vencimiento": "2026-03-15",
+  "estado": "Finalizado",
+  "lista": "Terminado",
+  "id_proyecto": 1
+}
+
+### UT-21: Listar todas las Tareas (POST /buscarTareas)
+POST http://localhost:8081/buscarTareas
+Content-Type: application/json
+
+{}
+
+### UT-20: Eliminar Tarea (DELETE /deleteTareas)
+DELETE http://localhost:8081/deleteTareas
+Content-Type: application/json
+
+{
+  "id_tarea": 1
+}
+
+
+### --------------------------------------------------------------------
+### 4. ENDPOINTS DE COMENTARIOS
+### --------------------------------------------------------------------
+
+### UT-25: Agregar Comentario (POST /addComentario)
+POST http://localhost:8081/addComentario
+Content-Type: application/json
+
+{
+  "id_usuario": "1",
+  "id_tarea": 1,
+  "texto_comentario": "Revisado y listo para pruebas unitarias",
+  "fecha_hora": "2026-03-11 14:30:00"
+}
+
+### UT-22: Buscar Comentario por ID (GET /buscarComentario)
+GET http://localhost:8081/buscarComentario?id=1
+
+### UT-24: Obtener Comentarios por ID de Tarea (POST /getComentario)
+POST http://localhost:8081/getComentario
+Content-Type: application/json
+
+{
+  "id_tarea": 1
+}
+
+### UT-28: Listar todos los Comentarios (POST /buscarComentarios)
+POST http://localhost:8081/buscarComentarios
+Content-Type: application/json
+
+{}
+
+
+### --------------------------------------------------------------------
+### 5. ENDPOINTS DE ASIGNACIONES
+### --------------------------------------------------------------------
+
+### UT-31: Agregar Asignacion (POST /addAsignacion)
+POST http://localhost:8081/addAsignacion
+Content-Type: application/json
+
+{
+  "id_usuario": 1,
+  "id_tarea": 1,
+  "fecha_asignacion": "2026-03-01"
+}
+
+### UT-29: Buscar Asignacion por ID (GET /buscarAsignacion)
+GET http://localhost:8081/buscarAsignacion?id=1
+
+### UT-34: Listar todas las Asignaciones (POST /buscarAsignaciones)
+POST http://localhost:8081/buscarAsignaciones
+Content-Type: application/json
+
+{}
