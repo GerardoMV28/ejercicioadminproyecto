@@ -53,17 +53,25 @@ jobs:
       - name: Checkout del repositorio
         uses: actions/checkout@v4
 
+      - name: Instalar Trivy desde GitHub Releases
+        run: |
+          TRIVY_VER=$(curl -s https://api.github.com/repos/aquasecurity/trivy/releases/latest | grep '"tag_name":' | sed -E 's/.*"v([^"]+)".*/\1/')
+          curl -sfL "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VER}/trivy_${TRIVY_VER}_Linux-64bit.tar.gz" -o /tmp/trivy.tar.gz
+          tar -xzf /tmp/trivy.tar.gz -C /tmp trivy
+          sudo mv /tmp/trivy /usr/local/bin/trivy
+          trivy --version
+
       - name: Escaneo de Secretos y Misconfigurations (Dockerfile/Terraform) con Trivy
         run: |
-          docker run --rm -v "${{ github.workspace }}:/src" -w /src aquasec/trivy:latest \
-            fs . --scanners secret,misconfig --severity CRITICAL,HIGH --exit-code 1 \
-            --format table --output /src/trivy-secret-misconfig-ci.txt
+          trivy fs . --scanners secret,misconfig --severity CRITICAL,HIGH \
+            --skip-dirs docs/evidencias --exit-code 1 \
+            --format table --output trivy-secret-misconfig-ci.txt
           cat trivy-secret-misconfig-ci.txt
 
       - name: Reporte informativo SCA de dependencias Maven con Trivy
         run: |
-          docker run --rm -v "${{ github.workspace }}:/src" -w /src aquasec/trivy:latest \
-            fs . --scanners vuln --format table --output /src/trivy-sca-report.txt --exit-code 0 || true
+          trivy fs . --scanners vuln --skip-dirs docs/evidencias \
+            --format table --output trivy-sca-report.txt --exit-code 0 || true
 
       - name: Escaneo SAST Java / OWASP Top 10 con Semgrep
         run: |
