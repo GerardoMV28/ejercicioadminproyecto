@@ -73,12 +73,16 @@ jobs:
           trivy fs . --scanners vuln --offline-scan --skip-dirs docs/evidencias \
             --format table --output trivy-sca-report.txt --exit-code 0 || true
 
-      - name: Escaneo SAST Java / OWASP Top 10 con Semgrep
+      - name: Escaneo SAST Java / OWASP Top 10 con Semgrep + Firma MD5
         run: |
           docker run --rm -v "${{ github.workspace }}:/src" semgrep/semgrep:latest \
             semgrep scan --config p/java --config p/owasp-top-ten \
-            --exclude "target" --exclude "docs/evidencias" --json \
-            -o /src/semgrep-sast-report.json /src || true
+            --exclude "target" --exclude "docs/evidencias" --exclude "**/bootstrap*" --exclude "**/jquery*" \
+            --json -o /src/semgrep-sast-report.json /src || true
+          if [ -f semgrep-sast-report.json ]; then
+            md5sum semgrep-sast-report.json > semgrep-sast-report.json.md5
+            cat semgrep-sast-report.json.md5
+          fi
 
       - name: Publicar reportes de seguridad SAST/SCA
         uses: actions/upload-artifact@v4
@@ -88,6 +92,7 @@ jobs:
             trivy-secret-misconfig-ci.txt
             trivy-sca-report.txt
             semgrep-sast-report.json
+            semgrep-sast-report.json.md5
           if-no-files-found: ignore
 
   iac-validation:

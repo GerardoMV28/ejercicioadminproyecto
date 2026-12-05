@@ -6,15 +6,19 @@
 
 | Campo | Información |
 | :--- | :--- |
+| **Carrera / Área:** | Ingeniería en Desarrollo y Gestión de Software · Área Tecnologías de la Información |
 | **Asignatura:** | Gestión del Proceso de Desarrollo de Software |
 | **Unidad:** | Unidad III: Proceso de liberación y monitoreo |
 | **Instrumento:** | Proyecto Integrador Final — Ciclo DevOps + IaC + Cloud |
+| **Docente:** | Enrique Ramírez Ortiz |
 | **Estudiante:** | Gerardo Manzano |
 | **Grupo:** | GIDS6102 |
 | **Periodo:** | Septiembre – Diciembre 2026 |
+| **Sede:** | Dolores Hidalgo C.I.N., Guanajuato |
 | **Proyecto:** | Sistema Gestor de Proyectos (`admin-proyectos`: Microservicios Backend + Frontend + MySQL 8) |
 | **Repositorio GitHub:** | https://github.com/GerardoMV28/ejercicioadminproyecto |
-| **Pipeline CI/CD (Verde):** | https://github.com/GerardoMV28/ejercicioadminproyecto/actions/runs/47423808614 |
+| **Pipeline CI/CD (5/5 Jobs Verde):** | https://github.com/GerardoMV28/ejercicioadminproyecto/actions/runs/47431727824 |
+| **Dashboard Calidad & Observabilidad:** | https://vigilant-respect-production-226411e7.up.railway.app/dashboard-calidad.html |
 | **Frontend Cloud (Railway):** | https://vigilant-respect-production-226411e7.up.railway.app |
 | **Backend Cloud (Railway):** | https://ejercicioadminproyecto-production.up.railway.app |
 | **Fecha de elaboración y verificación:** | 4 de diciembre de 2026 |

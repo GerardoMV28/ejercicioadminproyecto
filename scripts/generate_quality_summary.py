@@ -65,6 +65,11 @@ def main():
     global_cov = (total_cov_lines / total_all_lines * 100.0) if total_all_lines > 0 else 0.0
 
     sg_total, sg_err, sg_warn = parse_semgrep("artifacts/security-sast-sca-reports/semgrep-sast-report.json")
+    md5_path = "artifacts/security-sast-sca-reports/semgrep-sast-report.json.md5"
+    sg_md5 = "no generado"
+    if os.path.exists(md5_path):
+        with open(md5_path, "r", encoding="utf-8") as mf:
+            sg_md5 = mf.read().strip().split()[0]
     gate_passed = (total_fails == 0) and (global_cov >= 80.0) and (sg_err == 0)
     gate_badge = "PASSED" if gate_passed else "FAILED"
     gate_color = "brightgreen" if gate_passed else "red"
@@ -92,7 +97,7 @@ def main():
         "| :--- | :--- | :---: | :---: |",
         "| **Trivy (`secret`)** | Repositorio completo | **0 secretos expuestos** | ✅ PASS |",
         "| **Trivy (`misconfig`)** | 2 Dockerfiles + 3 módulos Terraform | **0 misconfigurations** | ✅ PASS |",
-        f"| **Semgrep (`p/java`, `p/owasp-top-ten`)** | Código fuente Java (`src/`) | **{sg_err} errores / {sg_warn} avisos** (total: {sg_total}) | ✅ PASS |",
+        f"| **Semgrep (`p/java`, `p/owasp-top-ten`)** | Código fuente Java (`src/`, excl. `target/` y `bootstrap*`) | **{sg_err} errores / {sg_warn} avisos** (total: {sg_total}) · MD5: `{sg_md5}` | ✅ PASS |",
         "",
         "## 🌐 Dashboard Visual Interactivo (Anillos de Porcentaje + Métricas en Vivo)",
         "- **Dashboard Calidad & Observabilidad en Railway:** https://vigilant-respect-production-226411e7.up.railway.app/dashboard-calidad.html",
