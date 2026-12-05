@@ -1,0 +1,92 @@
+﻿{
+    "status":  "success",
+    "data":  {
+                 "activeTargets":  [
+                                       {
+                                           "discoveredLabels":  {
+                                                                    "__address__":  "ejercicioadminproyecto-production.up.railway.app",
+                                                                    "__metrics_path__":  "/actuator/prometheus",
+                                                                    "__scheme__":  "https",
+                                                                    "__scrape_interval__":  "15s",
+                                                                    "__scrape_timeout__":  "10s",
+                                                                    "component":  "Ejercicio5MyAPIGestor",
+                                                                    "job":  "admin-proyectos-backend",
+                                                                    "service":  "backend"
+                                                                },
+                                           "labels":  {
+                                                          "component":  "Ejercicio5MyAPIGestor",
+                                                          "instance":  "ejercicioadminproyecto-production.up.railway.app:443",
+                                                          "job":  "admin-proyectos-backend",
+                                                          "service":  "backend"
+                                                      },
+                                           "scrapePool":  "admin-proyectos-backend",
+                                           "scrapeUrl":  "https://ejercicioadminproyecto-production.up.railway.app:443/actuator/prometheus",
+                                           "globalUrl":  "https://ejercicioadminproyecto-production.up.railway.app:443/actuator/prometheus",
+                                           "lastError":  "",
+                                           "lastScrape":  "2026-12-05T02:05:28.428287463Z",
+                                           "lastScrapeDuration":  0.01754732,
+                                           "health":  "up",
+                                           "scrapeInterval":  "15s",
+                                           "scrapeTimeout":  "10s"
+                                       },
+                                       {
+                                           "discoveredLabels":  {
+                                                                    "__address__":  "vigilant-respect-production-226411e7.up.railway.app",
+                                                                    "__metrics_path__":  "/actuator/prometheus",
+                                                                    "__scheme__":  "https",
+                                                                    "__scrape_interval__":  "15s",
+                                                                    "__scrape_timeout__":  "10s",
+                                                                    "component":  "Ejercicio5Cliente",
+                                                                    "job":  "admin-proyectos-frontend",
+                                                                    "service":  "frontend"
+                                                                },
+                                           "labels":  {
+                                                          "component":  "Ejercicio5Cliente",
+                                                          "instance":  "vigilant-respect-production-226411e7.up.railway.app:443",
+                                                          "job":  "admin-proyectos-frontend",
+                                                          "service":  "frontend"
+                                                      },
+                                           "scrapePool":  "admin-proyectos-frontend",
+                                           "scrapeUrl":  "https://vigilant-respect-production-226411e7.up.railway.app:443/actuator/prometheus",
+                                           "globalUrl":  "https://vigilant-respect-production-226411e7.up.railway.app:443/actuator/prometheus",
+                                           "lastError":  "",
+                                           "lastScrape":  "2026-12-05T02:05:28.245693993Z",
+                                           "lastScrapeDuration":  0.03754041,
+                                           "health":  "up",
+                                           "scrapeInterval":  "15s",
+                                           "scrapeTimeout":  "10s"
+                                       },
+                                       {
+                                           "discoveredLabels":  {
+                                                                    "__address__":  "localhost:9090",
+                                                                    "__metrics_path__":  "/metrics",
+                                                                    "__scheme__":  "http",
+                                                                    "__scrape_interval__":  "15s",
+                                                                    "__scrape_timeout__":  "10s",
+                                                                    "job":  "prometheus"
+                                                                },
+                                           "labels":  {
+                                                          "instance":  "localhost:9090",
+                                                          "job":  "prometheus"
+                                                      },
+                                           "scrapePool":  "prometheus",
+                                           "scrapeUrl":  "http://localhost:9090/metrics",
+                                           "globalUrl":  "http://rep-37fa1772-21c096119478-0-0:9090/metrics",
+                                           "lastError":  "Get \"http://localhost:9090/metrics\": dial tcp [::1]:9090: connect: connection refused",
+                                           "lastScrape":  "2026-12-05T02:05:27.413118415Z",
+                                           "lastScrapeDuration":  0.00087411,
+                                           "health":  "down",
+                                           "scrapeInterval":  "15s",
+                                           "scrapeTimeout":  "10s"
+                                       }
+                                   ],
+                 "droppedTargets":  [
+
+                                    ],
+                 "droppedTargetCounts":  {
+                                             "admin-proyectos-backend":  0,
+                                             "admin-proyectos-frontend":  0,
+                                             "prometheus":  0
+                                         }
+             }
+}

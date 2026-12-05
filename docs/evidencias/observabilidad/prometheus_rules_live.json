@@ -1,0 +1,122 @@
+﻿{
+    "status":  "success",
+    "data":  {
+                 "groups":  [
+                                {
+                                    "name":  "admin_proyectos_slo_alerts",
+                                    "file":  "/etc/prometheus/alert_rules.yml",
+                                    "rules":  [
+                                                  {
+                                                      "state":  "inactive",
+                                                      "name":  "ServiceUnavailable",
+                                                      "query":  "up{job=~\"admin-proyectos-.*\"} == 0",
+                                                      "duration":  30,
+                                                      "keepFiringFor":  0,
+                                                      "labels":  {
+                                                                     "severity":  "critical"
+                                                                 },
+                                                      "annotations":  {
+                                                                          "description":  "Prometheus no ha podido recolectar /actuator/prometheus de {{ $labels.instance }} durante mas de 30 segundos.",
+                                                                          "summary":  "Servicio {{ $labels.service }} inaccesible"
+                                                                      },
+                                                      "alerts":  [
+
+                                                                 ],
+                                                      "health":  "ok",
+                                                      "evaluationTime":  0.00097783,
+                                                      "lastEvaluation":  "2026-12-05T02:05:15.643739908Z",
+                                                      "type":  "alerting"
+                                                  },
+                                                  {
+                                                      "state":  "inactive",
+                                                      "name":  "HighHttp5xxErrorRate",
+                                                      "query":  "(sum by (service) (rate(http_server_requests_seconds_count{status=~\"5..\"}[5m])) / clamp_min(sum by (service) (rate(http_server_requests_seconds_count[5m])), 0.001)) \u003e 0.05",
+                                                      "duration":  120,
+                                                      "keepFiringFor":  0,
+                                                      "labels":  {
+                                                                     "severity":  "critical"
+                                                                 },
+                                                      "annotations":  {
+                                                                          "description":  "La tasa de respuestas 5xx supera el 5% durante los ultimos 5 minutos.",
+                                                                          "summary":  "Tasa elevada de errores HTTP 5xx en {{ $labels.service }}"
+                                                                      },
+                                                      "alerts":  [
+
+                                                                 ],
+                                                      "health":  "ok",
+                                                      "evaluationTime":  0.00068342,
+                                                      "lastEvaluation":  "2026-12-05T02:05:15.644722008Z",
+                                                      "type":  "alerting"
+                                                  },
+                                                  {
+                                                      "state":  "inactive",
+                                                      "name":  "HighLatencyP95",
+                                                      "query":  "histogram_quantile(0.95, sum by (le, service) (rate(http_server_requests_seconds_bucket[5m]))) \u003e 2",
+                                                      "duration":  120,
+                                                      "keepFiringFor":  0,
+                                                      "labels":  {
+                                                                     "severity":  "warning"
+                                                                 },
+                                                      "annotations":  {
+                                                                          "description":  "El percentil 95 de latencia HTTP supera los 2.0 segundos por mas de 2 minutos.",
+                                                                          "summary":  "Latencia p95 alta en {{ $labels.service }}"
+                                                                      },
+                                                      "alerts":  [
+
+                                                                 ],
+                                                      "health":  "ok",
+                                                      "evaluationTime":  0.00229397,
+                                                      "lastEvaluation":  "2026-12-05T02:05:15.645468098Z",
+                                                      "type":  "alerting"
+                                                  },
+                                                  {
+                                                      "state":  "inactive",
+                                                      "name":  "HighJvmHeapUsage",
+                                                      "query":  "(sum by (service) (jvm_memory_used_bytes{area=\"heap\"}) / clamp_min(sum by (service) (jvm_memory_max_bytes{area=\"heap\"}), 1)) \u003e 0.85",
+                                                      "duration":  120,
+                                                      "keepFiringFor":  0,
+                                                      "labels":  {
+                                                                     "severity":  "warning"
+                                                                 },
+                                                      "annotations":  {
+                                                                          "description":  "El consumo de memoria Heap supera el 85% del limite configurado.",
+                                                                          "summary":  "Uso alto de memoria JVM Heap en {{ $labels.service }}"
+                                                                      },
+                                                      "alerts":  [
+
+                                                                 ],
+                                                      "health":  "ok",
+                                                      "evaluationTime":  0.00078288,
+                                                      "lastEvaluation":  "2026-12-05T02:05:15.647767368Z",
+                                                      "type":  "alerting"
+                                                  },
+                                                  {
+                                                      "state":  "inactive",
+                                                      "name":  "HighProcessCpuUsage",
+                                                      "query":  "process_cpu_usage \u003e 0.8",
+                                                      "duration":  120,
+                                                      "keepFiringFor":  0,
+                                                      "labels":  {
+                                                                     "severity":  "warning"
+                                                                 },
+                                                      "annotations":  {
+                                                                          "description":  "El proceso JVM supera el 80% de uso de CPU de forma sostenida.",
+                                                                          "summary":  "Consumo elevado de CPU en {{ $labels.service }}"
+                                                                      },
+                                                      "alerts":  [
+
+                                                                 ],
+                                                      "health":  "ok",
+                                                      "evaluationTime":  0.00007427,
+                                                      "lastEvaluation":  "2026-12-05T02:05:15.648553328Z",
+                                                      "type":  "alerting"
+                                                  }
+                                              ],
+                                    "interval":  15,
+                                    "limit":  0,
+                                    "evaluationTime":  0.00491426,
+                                    "lastEvaluation":  "2026-12-05T02:05:15.643716288Z"
+                                }
+                            ]
+             }
+}

@@ -15,6 +15,7 @@
 - **Dashboard Visual de Calidad y Observabilidad (anillos de %):** https://vigilant-respect-production-226411e7.up.railway.app/dashboard-calidad.html
 - **Frontend Web MVC:** https://vigilant-respect-production-226411e7.up.railway.app (`/login`, `/actuator/health`, `/actuator/prometheus`)
 - **Backend API REST:** https://ejercicioadminproyecto-production.up.railway.app (`/actuator/health`, `/actuator/prometheus`)
+- **Prometheus Cloud (Targets UP y 5 Alertas):** https://prometheus-production-3feab9ae.up.railway.app (`/targets`, `/alerts`)
 - **Base de Datos:** MySQL 8 administrado en Railway (`SELECT 1 = 1`, estado `UP`)
 - **Documentación Final:** [`INFORME_TECNICO_FINAL.md`](INFORME_TECNICO_FINAL.md) | [`GUIA_DEFENSA_PRESENCIAL.md`](GUIA_DEFENSA_PRESENCIAL.md)
 

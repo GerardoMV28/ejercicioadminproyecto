@@ -21,6 +21,7 @@
 | **Dashboard Calidad & Observabilidad:** | https://vigilant-respect-production-226411e7.up.railway.app/dashboard-calidad.html |
 | **Frontend Cloud (Railway):** | https://vigilant-respect-production-226411e7.up.railway.app |
 | **Backend Cloud (Railway):** | https://ejercicioadminproyecto-production.up.railway.app |
+| **Prometheus Cloud (Railway):** | https://prometheus-production-3feab9ae.up.railway.app |
 | **Fecha de elaboración y verificación:** | 4 de diciembre de 2026 |
 
 ---
